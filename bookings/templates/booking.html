@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Book a Room{% endblock %}
+
+{% block content %}
+
+<h2>Hotel Room Booking</h2>
+{% if error %}
+    <p style="colour:red;">{{error}}</p>
+    {% endif %}
+
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Customer Name:</label>
+    <input type="text" name="customer_name" required>
+    <label>Customer Email:</label>
+<input type="email" name="customer_email" required>
+    <br><br>
+
+    <label>Select Room:</label>
+
+<select name="room_id" required>
+    <option value="">Choose a room</option>
+
+    {% for room in rooms %}
+        <option value="{{ room.id }}">
+            Room {{ room.room_number }} - ₹{{ room.price }}
+        </option>
+    {% endfor %}
+
+</select>
+    <br><br>
+
+    <label>Check-in Date:</label>
+    <input type="date" name="check_in" required>
+    <br><br>
+
+    <label>Check-out Date:</label>
+    <input type="date" name="check_out" required>
+    <br><br>
+
+    <button type="submit">Confirm Booking</button>
+</form>
+
+{% endblock %}

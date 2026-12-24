@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Hotel Payment{% endblock %}
+
+{% block content %}
+
+<h2>Hotel Payment</h2>
+
+<h3>Booking Details</h3>
+
+<p>Customer: {{ booking.customer_name }}</p>
+<p>Room: {{ booking.room.room_number }}</p>
+<p>Total Amount: ₹{{ booking.total_price }}</p>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Select Payment Method:</label>
+
+    <select name="payment_method" required>
+        <option value="">Choose Payment Method</option>
+        <option value="Cash">Cash</option>
+        <option value="UPI">UPI</option>
+        <option value="Card">Card</option>
+    </select>
+
+    <br><br>
+
+    <button type="submit" name="payment_result" value="Success">
+        Pay Now (Demo Success)
+    </button>
+
+    <br><br>
+
+    <button type="submit" name="payment_result" value="Failed">
+        Simulate Payment Failure
+    </button>
+
+</form>
+
+{% endblock %}

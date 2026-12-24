@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Check-out Successful{% endblock %}
+
+{% block content %}
+
+<h2>Guest Check-out Successful!</h2>
+
+<p>Customer: {{ booking.customer_name }}</p>
+<p>Room: {{ booking.room.room_number }}</p>
+<p>Check-out Date: {{ booking.check_out }}</p>
+
+<p>Thank you for staying with us!</p>
+
+<a href="/">Return to Home</a>
+
+{% endblock %}

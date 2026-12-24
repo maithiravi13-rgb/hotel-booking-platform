@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Hotel Analytics{% endblock %}
+
+{% block content %}
+
+<h2>Hotel Analytics Dashboard</h2>
+
+<h3>Total Bookings: {{ total_bookings }}</h3>
+
+<h3>Total Rooms: {{ total_rooms }}</h3>
+
+<h3>Total Reviews: {{ total_reviews }}</h3>
+
+<h3>Average Rating: {{ average_rating }}</h3>
+
+<a href="/">Return to Home</a>
+
+{% endblock %}

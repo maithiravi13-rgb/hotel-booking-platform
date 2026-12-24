@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Guest Review{% endblock %}
+
+{% block content %}
+
+<h2>Share Your Experience</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Booking ID:</label>
+    <input type="number" name="booking_id" required>
+
+    <br><br>
+
+    <label>Guest Name:</label>
+    <input type="text" name="guest_name" required>
+
+    <br><br>
+
+    <label>Rating:</label>
+    <select name="rating" required>
+        <option value="">Choose Rating</option>
+        <option value="1">1 Star</option>
+        <option value="2">2 Stars</option>
+        <option value="3">3 Stars</option>
+        <option value="4">4 Stars</option>
+        <option value="5">5 Stars</option>
+    </select>
+
+    <br><br>
+
+    <label>Comment:</label>
+    <textarea name="comment" required></textarea>
+
+    <br><br>
+
+    <button type="submit">Submit Review</button>
+
+</form>
+
+{% endblock %}

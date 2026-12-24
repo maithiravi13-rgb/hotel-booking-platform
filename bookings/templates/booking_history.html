@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Booking History{% endblock %}
+
+{% block content %}
+
+<h2>Guest Booking History</h2>
+
+<form method="GET">
+    <label>Enter Customer Name:</label>
+    <input type="text" name="customer_name" required>
+
+    <button type="submit">Search</button>
+</form>
+
+{% if bookings %}
+    <h3>Your Bookings</h3>
+
+    {% for booking in bookings %}
+        <hr>
+        <p>Customer: {{ booking.customer_name }}</p>
+        <p>Room: {{ booking.room.room_number }}</p>
+        <p>Check-in: {{ booking.check_in }}</p>
+        <p>Check-out: {{ booking.check_out }}</p>
+        <p>Total Price: ₹{{ booking.total_price }}</p>
+    {% endfor %}
+
+{% elif searched %}
+    <p>No bookings found.</p>
+{% endif %}
+
+{% endblock %}

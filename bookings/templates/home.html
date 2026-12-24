@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Grand Palace Hotel{% endblock %}
+
+{% block content %}
+
+<h2>Welcome to Grand Palace Hotel</h2>
+
+<h3>Available Hotels</h3>
+
+{% for hotel in hotels %}
+    <div class="hotel-card">
+        <h3>
+            <h3>
+    <a href="{% url 'hotel_detail' hotel.id %}">
+        {{ hotel.name }}
+    </a>
+</h3>
+ <p>Location: {{ hotel.location }}</p>
+        <p>{{ hotel.description }}</p>
+    </div>
+{% empty %}
+    <p>No hotels available yet.</p>
+{% endfor %}
+
+<a href="/rooms/">View Rooms</a>
+
+{% endblock %}

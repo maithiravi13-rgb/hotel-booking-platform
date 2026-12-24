@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Rooms - Grand Palace Hotel{% endblock %}
+
+{% block content %}
+
+<h2>Available Rooms</h2>
+<form method="GET">
+    <input type="text" name="q" placeholder="Search room number">
+    <button type="submit">Search</button>
+</form>
+
+{% for room in rooms %}
+
+    <div class="room-card">
+        <h3>Room {{ room.room_number }}</h3>
+        <p>Hotel: {{ room.hotel.name }}</p>
+        <p>Room Type: {{ room.room_type.name }}</p>
+        <p>Price: ₹{{ room.price }}</p>
+        <a href="/book/">Book Now</a>
+    </div>
+
+{% empty %}
+    <p>No rooms available.</p>
+{% endfor %}
+
+{% endblock %}
